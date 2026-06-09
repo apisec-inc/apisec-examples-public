@@ -1,0 +1,10 @@
+{
+    "type": "bearer",
+    "auth_url": "https://auth.example.com/login",
+    "username": "REPLACE_ME",
+    "password": "REPLACE_ME",
+    "content_type": "application/json",
+    "username_key": "username",
+    "password_key": "password",
+    "response_token_path": "token"
+}

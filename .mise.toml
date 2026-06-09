@@ -1,0 +1,4 @@
+# Mise configuration for apisec-examples
+[tools]
+python = "3.11.11"
+

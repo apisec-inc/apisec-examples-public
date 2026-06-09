@@ -1,0 +1,1 @@
+{"api": [{"apiURL": "https://api.example.com/openapi.json", "authType": "apikey", "x-api-key": "secret123"}]}

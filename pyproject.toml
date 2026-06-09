@@ -1,0 +1,21 @@
+[project]
+name = "apisec-ng-examples"
+version = "0.0.6"
+description = "Standalone Python examples for APIsec NG"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Jon Williams", email = "jon@apisec.ai" }]
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.uv]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.18.2",
+    "pytest>=8.4.2",
+    "pytest-cov>=7.0.0",
+    "ruff>=0.13.3",
+    "types-pyyaml>=6.0.12.20250915",
+    "types-requests>=2.32.4.20250913",
+]

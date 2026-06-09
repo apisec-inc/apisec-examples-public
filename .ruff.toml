@@ -1,0 +1,20 @@
+target-version = "py311"
+line-length = 100
+
+[lint]
+select = [
+  "E",  # pycodestyle errors
+  "F",  # pyflakes
+  "I",  # isort
+  "B",  # flake8-bugbear
+  "UP", # pyupgrade
+]
+ignore = [
+  "E203",  # whitespace before ':' (black compatibility)
+  "E402",  # module level import not at top (scripts add lib to sys.path)
+  "E501",  # line length (CLI help strings and table formatting)
+  "B011",  # assert False in tests (pytest failures use explicit asserts)
+]
+
+[format]
+quote-style = "preserve"

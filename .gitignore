@@ -1,0 +1,98 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+.env
+.venv
+env/
+venv/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Testing
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+coverage_report/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Logs
+*.log
+
+# macOS
+.DS_Store
+
+# SQLite
+*.db
+
+# Output directories
+**/output/
+test-output/
+
+# Project specific
+design/assets/
+*.har
+*.curl
+# *.sh
+
+# Specific files that should not be committed
+scripts/get_params_assets
+info-detections.json
+
+# Private extensions
+private/
+
+# Config files that should not be committed
+config/auth.json
+config/*.local.json
+config/private/
+
+# Sensitive config files (must not be committed)
+config/test_mapping.json
+config/*_mapping.json
+config/*mapping*.json
+config/DEV_*
+config/PROD_*
+config/Archive.zip
+config/*.zip
+
+# Customer-specific data (must not be committed)
+**/*[Cc]ustomer*
+**/*ESL*
+**/*Boomi*
+
+# Legacy documentation (preserved for reference)
+docs_legacy/
+
+# APIsec runtime cache
+.apisec_cache/
+worktrees/
+
+# exceptions
+!examples/unix-shell/scripts/lib/

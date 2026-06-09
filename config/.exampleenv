@@ -1,0 +1,44 @@
+# REQUIRED (do not change)
+APISEC_API_URL="https://api.apisecapps.com/v1"
+
+# REQUIRED
+# Your APIsec NG Personal Access Token. The "Bearer " prefix is added automatically.
+# Generate one in the APIsec NG portal under your user settings.
+APISEC_API_TOKEN='<your-pat-here>'
+
+# OPTIONAL — your tenant URL
+APISEC_TENANT="https://<your-tenant>.apisecapps.com/"
+
+# Optional output directory (receipts written here)
+APISEC_OUTPUT_DIR="output"
+
+# Private extensions directory is in .gitignore by default
+APISEC_EXTENSIONS_PATH="private"
+
+# A public demo OpenAPI spec for smoke tests
+APISEC_DEMOSPEC_URL="https://cozy-solace-staging.up.railway.app/api/openapi.json"
+
+# Following are typically left blank; populated after first run
+APISEC_APP_NAME=""
+APISEC_APP_ID=""
+APISEC_INSTANCE_ID=""
+APISEC_INSTANCE_NAME=""
+APISEC_SCAN_ID=""
+APISEC_AUTH_ID=""
+
+
+# ===================================================================
+# OPTIONAL: AUTHENTICATION FOR FETCHING PROTECTED OPENAPI SPECS
+# (not the APIsec API itself — that uses APISEC_API_TOKEN above)
+# ===================================================================
+
+# Default authentication profile name (default: "default")
+APISEC_AUTH_PROFILE=default
+
+# OAuth2 client-credentials token URL (e.g., for Azure AD)
+# OAUTH_TOKEN_URL="https://login.microsoftonline.com/<your-tenant-guid>/oauth2/v2.0/token"
+
+# Azure tenant GUID lookup:
+#   Azure Portal: Azure Active Directory → Properties → Directory ID
+#   PowerShell:   Get-AzureADTenantDetail | Select ObjectId
+#   Azure CLI:    az account show --query tenantId -o tsv

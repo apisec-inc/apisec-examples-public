@@ -1,0 +1,20 @@
+{
+	"api": [
+		{
+			"apiURL": "https://protected.domain.org/rest/v0/someApi/openapi.json",
+			"x-api-key": "REPLACE_ME",
+			"clientId": "REPLACE_ME",
+			"clientSecret": "REPLACE_ME",
+			"scope": "REPLACE_ME",
+			"authType": "apikey"
+		},
+		{
+			"apiURL": "https://protected.domain.org/rest/v0/someApi/openapi.json",
+			"x-api-key": "REPLACE_ME",
+			"clientId": "REPLACE_ME",
+			"clientSecret": "REPLACE_ME",
+			"scope": "REPLACE_ME",
+			"authType": "oAuth"
+		}
+	]
+}

@@ -1,0 +1,6 @@
+{
+    "type": "custom",
+    "headers": {
+        "X-Tenant": "REPLACE_ME"
+    }
+}

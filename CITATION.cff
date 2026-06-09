@@ -1,0 +1,44 @@
+# This CITATION.cff file was generated with cffinit.
+# Visit https://bit.ly/cffinit to generate yours today!
+
+cff-version: 0.0.1
+title: APISec NG CI/CD Examples and Scripts
+message: >-
+  If you use this software, please cite it using the
+  metadata from this file.
+type: software
+authors:
+  - given-names: Jon
+    family-names: Williams
+    email: 76539355+kjon-life@users.noreply.github.com
+    affiliation: APIsec.ai (contractor)
+    orcid: 'https://orcid.org/0009-0008-2892-3049'  # Optional - remove if you don't have one
+  - given-names: Dave
+    family-names: Piskai
+    affiliation: APIsec.ai
+  - given-names: Jesse
+    family-names: Freeman
+    affiliation: APIsec.ai
+identifiers:
+  - type: url
+    value: 'https://github.com/apisec-inc/apisec-examples'
+repository-code: 'https://github.com/apisec-inc/apisec-examples'
+url: 'https://github.com/apisec-inc/apisec-examples'
+abstract: >-
+  Standalone Python scripts for APIsec NG API interaction designed for
+  easy distribution and CI/CD integration. Features include registering
+  applications from OpenAPI specs, triggering security scans, fetching
+  specifications with authentication, and monitoring scan results. All
+  scripts use stdlib-only library code, output consistent JSON envelopes
+  for pipeline consumption, and follow security-first patterns with
+  automatic token sanitization and receipt-based audit trails.
+keywords:
+  - api-security
+  - vulnerability-analysis
+  - security-testing
+  - apisec
+  - command-line-tool
+  - CI/CD
+license: MIT
+version: 0.0.6
+date-released: '2025-11-14'

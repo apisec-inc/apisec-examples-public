@@ -1,0 +1,5 @@
+{
+    "type": "api_key",
+    "header_name": "X-API-Key",
+    "token": "REPLACE_ME"
+}
