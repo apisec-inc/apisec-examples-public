@@ -5,6 +5,17 @@
 
 Minimal, production-quality Python examples for interacting with the APIsec NG API directly. These scripts run with `uv`, use `curl` under the hood (no external Python deps), and emit machine-friendly JSON envelopes ideal for CI/CD pipelines.
 
+## Authentication — read this first
+
+The scripts use **one credential** to authenticate to APIsec NG: a **Personal Access Token (PAT)** set as `APISEC_API_TOKEN` in your `.env` file. There is no username/password login flow against the APIsec API.
+
+```bash
+# Required in config/.env
+APISEC_API_TOKEN='your-pat-here'   # "Bearer " prefix is added for you
+```
+
+> **`config/auth-examples/` is a different thing.** Those template files (with `username` / `password` / `client_id` fields) are **not** for authenticating to APIsec. They're for the optional case where you need to fetch a *protected* OpenAPI spec from **your own** backend (e.g., a Boomi gateway, an Azure-AD-protected service) before sending it to APIsec. If your spec is a local file or a public URL, ignore that folder entirely. See [`config/auth-examples/README.md`](./config/auth-examples/README.md) for details.
+
 ## What you can do
 
 - Register an application from an OpenAPI spec (file or URL)
@@ -13,7 +24,7 @@ Minimal, production-quality Python examples for interacting with the APIsec NG A
 - Refresh an application's spec
 - Trigger a scan and optionally wait for completion
 - Delete an application
-- Fetch protected OpenAPI specs (API Key / Basic / Bearer / OAuth2 client-credentials / custom headers)
+- (Optional) Fetch protected OpenAPI specs (API Key / Basic / Bearer / OAuth2 client-credentials / custom headers)
 
 All scripts follow an atomic approach — each does one thing well and chains cleanly into CI/CD workflows.
 
@@ -88,17 +99,19 @@ uv run python ./scripts/setup_app.py --interactive \
 scripts/             Atomic entry-point scripts (one operation per script)
 scripts/examples/    Example workflow chains
 lib/                 Shared helpers (no external Python dependencies)
-config/              .exampleenv and auth profile examples
+config/              .exampleenv and (optional) spec-fetch auth profile examples
 tests/               Unit, integration, and e2e tests
 openapi.json         Public demo OpenAPI spec (crAPI / cozy-solace) for smoke tests
 ```
 
-## Authentication model
+## Two independent auth contexts (deeper dive)
 
-- **APIsec API calls** use a Personal Access Token via `APISEC_API_TOKEN` (sent as `Authorization: Bearer <token>`).
-- **Fetching protected OpenAPI specs from your own systems** uses a pluggable auth layer (`lib/auth_providers.py`) supporting API Key, Basic, Bearer login, OAuth2 client-credentials, and custom headers. See `config/auth-examples/` for templates.
+| Context | What you set | Where it's used |
+|---|---|---|
+| **Talking to APIsec NG** | `APISEC_API_TOKEN` (PAT) in `.env` | Every script — sent as `Authorization: Bearer <token>` |
+| **Fetching your own protected OAS** *(optional)* | A JSON file from `config/auth-examples/` filled in and passed via `--auth-from` | Only `fetch_specs_with_auth.py` and `register_app_from_spec.py --auth-from` |
 
-These are independent — the PAT is the only credential you need to authenticate to the APIsec NG platform itself.
+These never mix. The PAT is the only credential the APIsec API itself ever sees.
 
 ## Enterprise-ready qualities
 
